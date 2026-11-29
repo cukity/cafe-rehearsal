@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3a2318" />
+    <title>오늘의 커피</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>오늘의 커피</h1>
+      <p class="lede">한 잔씩 정성껏 내립니다. 마실 만큼 담아 주세요.</p>
+    </header>
+
+    <main>
+      <ul class="menu" id="menu" aria-label="메뉴"></ul>
+    </main>
+
+    <footer class="cart" aria-label="장바구니">
+      <div class="cart-inner">
+        <dl class="cart-figures">
+          <div>
+            <dt>담은 잔 수</dt>
+            <dd><span id="cart-count">0</span>잔</dd>
+          </div>
+          <div>
+            <dt>합계</dt>
+            <dd id="cart-total">0원</dd>
+          </div>
+        </dl>
+        <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
+        <div class="cart-actions">
+          <button type="button" class="btn-ghost" id="clear-btn">비우기</button>
+          <button type="button" class="btn-order" id="order-btn">주문하기</button>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
