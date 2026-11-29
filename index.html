@@ -21,6 +21,15 @@
 
     <main>
       <ul class="menu" id="menu" aria-label="메뉴"></ul>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="history-head">
+          <h2 id="history-title">최근 주문 내역</h2>
+          <button type="button" class="btn-refresh" id="history-refresh">다시 불러오기</button>
+        </div>
+        <p class="history-note" id="history-note" role="status" aria-live="polite"></p>
+        <ol class="receipts" id="receipts" aria-label="주문 목록, 최근 주문부터"></ol>
+      </section>
     </main>
 
     <footer class="cart" aria-label="장바구니">

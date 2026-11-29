@@ -62,6 +62,10 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+button:disabled {
+  cursor: default;
+}
+
 /* ---------- Masthead ---------- */
 
 .masthead {
@@ -231,6 +235,183 @@ main {
   transform: scale(0.96);
 }
 
+/* ---------- Order history ---------- */
+
+.history {
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+  padding-bottom: 1.5rem;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid rgba(58, 35, 24, 0.18);
+}
+
+.history-head h2 {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.2vw, 2rem);
+  line-height: 1.2;
+  color: var(--espresso);
+}
+
+.btn-refresh {
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 1.5px solid rgba(58, 35, 24, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--espresso);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background: rgba(58, 35, 24, 0.07);
+}
+
+.btn-refresh:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.history-note {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  max-width: 40em;
+}
+
+.history-note:empty {
+  display: none;
+}
+
+.history-note[data-tone='warn'] {
+  color: #8a3b1c;
+  font-weight: 500;
+}
+
+.receipts {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.receipts:empty {
+  display: none;
+}
+
+/* A paper slip: the torn, scalloped lower edge is the section's one flourish */
+.receipt {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.25rem 1.6rem;
+  background: var(--milk);
+  border-top: 4px solid var(--roast);
+  border-radius: 0.5rem 0.5rem 0 0;
+  box-shadow: 0 8px 18px -14px rgba(58, 35, 24, 0.5);
+}
+
+.receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.5rem;
+  background: radial-gradient(circle at 50% 100%, var(--foam) 0.42rem, transparent 0.45rem) 0 0 / 1rem 0.5rem repeat-x;
+}
+
+.receipt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.receipt-no {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--espresso);
+}
+
+.receipt-head time {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.receipt-lines {
+  list-style: none;
+  margin: 0.8rem 0 0.75rem;
+  padding: 0;
+}
+
+.receipt-lines li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.75rem;
+  padding: 0.2rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-name {
+  min-width: 0;
+}
+
+.r-qty {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.r-sum {
+  min-width: 5.5em;
+  text-align: right;
+}
+
+.receipt-total {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 2px dashed rgba(58, 35, 24, 0.28);
+  color: var(--ink-soft);
+}
+
+.receipt-total strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--espresso);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.receipt.is-fresh {
+  animation: fresh 1.6s ease-out;
+}
+
+@keyframes fresh {
+  0% { box-shadow: 0 0 0 4px var(--crema), 0 8px 18px -14px rgba(58, 35, 24, 0.5); }
+  100% { box-shadow: 0 0 0 4px transparent, 0 8px 18px -14px rgba(58, 35, 24, 0.5); }
+}
+
 /* ---------- Cart bar ---------- */
 
 .cart {
@@ -316,13 +497,19 @@ main {
 }
 
 .btn-order {
+  min-width: 6.5em;
   border: 0;
   background: var(--crema);
   color: var(--ink);
 }
 
-.btn-order:hover {
+.btn-order:hover:not(:disabled) {
   background: #e7bb86;
+}
+
+.btn-order:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .btn-ghost {
